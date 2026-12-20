@@ -6,7 +6,7 @@ The target look: light A4 pages that are colourful but calm, where every page ha
 
 1. **Hero (first page only):** dark navy to violet gradient, exam code + document name in large white type, one-line promise, format chips (questions and minutes, delivery, price and validity, pass mark or "pass mark not published").
 2. **Section heading:** dark badge with the objective number (`1.2`), bold title, and a small right-aligned aside (which blueprint line it maps to, or how to use the section). Colour the badge with the domain colour (`badge d1`).
-3. **Content block:** a diagram or table first, then two to four callouts. Prefer a 2x2 grid of callouts (`grid-2`) under the diagram.
+3. **Content block:** a diagram or table first, then two to four callouts, in `grid-2` rows of two (two rows rather than one block of four, so a row can move to the next page on its own).
 4. **Footer:** `<EXAM> <document> · v1 · mapped to <vendor> blueprint · <date>` on the left (set per document in a `<style>@page { @bottom-left { content: "..." } }</style>` block) and `page / pages` on the right (automatic).
 
 ## Components (class names in study-pack.css)
@@ -28,7 +28,7 @@ The target look: light A4 pages that are colourful but calm, where every page ha
 | Self-check | `.card.selfcheck` and `.answers` | Deep-dive questions and answers |
 | Practice item | `.q` with `.qh` and `ol` | Practice set |
 | Sources box | `.sources` | Last block of every document |
-| Dense mode | `<body class="dense">`, `.cols-2` | One to two page cheatsheet |
+| Dense mode | `<body class="dense">` with full-width tables and small type | One to two page cheatsheet (avoid `.cols-2` around tables: it breaks in WeasyPrint) |
 
 ## Colour rules
 
@@ -56,4 +56,4 @@ Every arrow means one verb ("sends request", "loads model from", "runs on"); wri
 
 ## Check before delivery
 
-Render with `--png-preview` and look at every page image: no text clipped or overflowing a box, no table split leaving a lone row (use `.keep` or move the block), no orphaned heading at the bottom of a page, donut labels readable, footer present from page 2. Fix and re-render.
+Render with `--png-preview` and look at every page image (a contact sheet of all pages is fine for spotting gaps, then zoom into anything doubtful). Also check the pack against the visual benchmark traits in `research/benchmark.md`. Look for: no text clipped or overflowing a box, no table split leaving a lone row (use `.keep` or move the block), no orphaned heading at the bottom of a page, donut labels readable, footer present from page 2. Fix and re-render.

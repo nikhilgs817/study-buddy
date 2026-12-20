@@ -1,6 +1,6 @@
 # Study Buddy
 
-Study Buddy is a skill for Claude, ChatGPT and Codex for people preparing for certification exams. Bring a question bank, answer key, course slides, or study guide. It can coach you through a mock one question at a time by voice or text, explain a difficult topic, and turn a course into a visual revision document. With one command it can also research an exam (official blueprint first, then Udemy, Coursera and other educators) and build a full visual prep pack: domain weightage, cheatsheet, core guide, deep dive, mnemonics and an original practice set. Your study files and progress live in your workspace.
+Study Buddy is a skill for Claude, ChatGPT and Codex for people preparing for certification exams. Bring a question bank, answer key, course slides, or study guide. It can coach you through a mock one question at a time by voice or text, explain a difficult topic, and turn a course into a visual revision document. With one command it can also research an exam (official blueprint first, then at least three courses such as Udemy and Coursera, three top YouTube courses and three recent exam-experience posts, benchmarking how they teach and how their material looks) and build a full visual prep pack, delivered as checked PDFs: domain weightage, cheatsheet, core guide, deep dive, mnemonics and an original practice set. Your study files and progress live in your workspace.
 
 ## Claude
 
