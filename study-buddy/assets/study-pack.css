@@ -69,8 +69,8 @@ h2.sec .badge.d1 { background: var(--d1); } h2.sec .badge.d2 { background: var(-
 h2.sec .badge.d4 { background: var(--d4); } h2.sec .badge.d5 { background: var(--d5); } h2.sec .badge.d6 { background: var(--d6); }
 h2.sec .aside { margin-left: auto; font-size: 7.5pt; font-weight: 400; color: var(--muted); }
 h3 { font-size: 11pt; margin: 12px 0 6px; font-weight: 800; page-break-after: avoid; break-after: avoid; }
-.domain-banner { border-radius: 10px; padding: 10px 14px; margin: 6px 0 10px; color: #fff; font-weight: 800; font-size: 14pt; }
-.domain-banner .w { float: right; font-size: 10pt; font-weight: 700; opacity: 0.9; margin-top: 3px; }
+.domain-banner { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-radius: 10px; padding: 10px 14px; margin: 6px 0 10px; color: #fff; font-weight: 800; font-size: 14pt; }
+.domain-banner .w { white-space: nowrap; font-size: 10pt; font-weight: 700; opacity: 0.9; }
 .domain-banner.d1 { background: var(--d1); } .domain-banner.d2 { background: var(--d2); } .domain-banner.d3 { background: var(--d3); }
 .domain-banner.d4 { background: var(--d4); } .domain-banner.d5 { background: var(--d5); } .domain-banner.d6 { background: var(--d6); }
 

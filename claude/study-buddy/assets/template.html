@@ -76,6 +76,8 @@
 <div class="grid-2">
   <div class="callout idea"><span class="label">The idea</span><p>Training is learning; inference is using what was learned. Training is one huge job; inference is many small, fast requests.</p></div>
   <div class="callout trap"><span class="label">Exam trap</span><p>"Add more GPUs" is wrong when the scenario says latency per request is the problem: that is an inference optimisation question (TensorRT, batching), not a scale question.</p></div>
+</div>
+<div class="grid-2" style="margin-top:8px">
   <div class="callout lens"><span class="label">DevOps lens · from your world</span><p>Training is the nightly full build on the whole agent farm; inference is production traffic on the app servers. Where it breaks: a build finishes, but a model is retrained repeatedly as data changes.</p></div>
   <div class="callout hook"><span class="label">Memory hook</span><p><b>Train = Teach, Infer = Answer.</b> T for throughput, I for "instant".</p></div>
 </div>

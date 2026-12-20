@@ -15,14 +15,39 @@ The command runs the whole pipeline below without stopping. Ask one compact ques
 
 ## Step 1. Research (source ladder)
 
-Search the web and read the pages themselves, not just snippets. Work top-down and keep a source ledger in `research/sources.md` (URL, tier, date read, what it gave you).
+Search the web and read the pages themselves, not just snippets. Work top-down and keep a source ledger in `research/sources.md` (URL, tier, date read, what it gave you). Tiers 3 and 4 are required, not optional: see the minimums below.
 
 | Tier | Sources | Use for |
 |---|---|---|
 | 1. Official | Vendor exam page, exam guide or blueprint PDF, official prep course outline, official sample questions, candidate handbook | Format (questions, time, price, delivery, pass mark, validity, prerequisites), domains, objectives, weights, version |
 | 2. Official docs | Product documentation, release notes, reference architectures | Facts, figures, names (check recent renames) |
-| 3. Educators | Public syllabus pages of Udemy, Coursera, Pluralsight, LinkedIn Learning, KodeKloud, A Cloud Guru, Whizlabs, Tutorials Dojo, vendor training partners, well-known instructors' public outlines | Topic coverage, emphasis (section lengths, lecture counts), common traps |
+| 3. Educators | Public syllabus pages of Udemy, Coursera, Pluralsight, LinkedIn Learning, KodeKloud, A Cloud Guru, Whizlabs, Tutorials Dojo, vendor training partners, well-known instructors' public outlines, and YouTube full courses and exam walkthroughs | Topic coverage, emphasis (section lengths, lecture counts, video chapters), common traps, how they teach |
 | 4. Community | Recent exam-experience posts (Reddit, vendor forums, blogs), openly licensed GitHub study guides | Emphasis signals only; label as community |
+
+### Required research minimums
+
+The pack is benchmarked against how the best teachers already teach this exam. Before writing any document, read at least:
+
+| Source type | Minimum | How to pick |
+|---|---|---|
+| Educator courses | 3 (include Udemy and Coursera when they have a course for this exam) | Highest-rated or most-enrolled course for this exam version, updated within the last 12 months |
+| YouTube | 3 videos or playlists | Most-viewed recent full courses or exam walkthroughs for this exam version; prefer channels of known instructors or the vendor |
+| Exam-experience posts | 3 | Reddit, vendor forums or blogs, written within the last 6 months, about this exam version |
+
+Read only what is public: course landing pages, curricula and section lengths, free preview lectures, video titles, descriptions, chapter lists and public transcripts. You cannot watch a video; say "read the chapter list and description", not "watched". If a source is unreachable, record the attempt in the ledger and pick the next one. When fewer than the minimum can be read, continue, and say in the delivery note which minimum was not met and why.
+
+### Teaching benchmark
+
+Write `research/benchmark.md` before Step 2, in your own words, with one row per source read:
+
+| Source | Tier | Read on | Domain order and time split | Analogies and diagrams they use | Traps they stress | What they do better than a plain outline |
+|---|---|---|---|---|---|---|
+
+End it with a short **Patterns to adopt** list: the explanations, orderings, diagrams and worked examples that two or more sources use, which the pack will teach in its own words and its own drawings. Never copy a lecture, slide, diagram or question.
+
+### Visual benchmark
+
+From the same public material (course thumbnails and previews, free cheat sheets, video frames shown on public pages), note in `research/benchmark.md` five to eight visual traits that make the best material easy to scan, for example "one diagram per objective", "comparison table before prose", "colour per domain", "numbers in large type". Check each trait against visual-style.md and record which the pack already meets and which it will add. Step 5 checks the pack against this list.
 
 Rules:
 - Prefer the newest blueprint version; record its version and date. Flag recent changes (renamed products, new domains).
@@ -93,13 +118,22 @@ Run `scripts/render_pdf.py pack/<file>.html --png-preview` for each document, th
 
 1. Weights total 100; every domain shows its weight status; approximate questions total the exam length.
 2. Every official objective appears in 02 and 03 (keep a coverage table in `research/coverage.md`).
-3. Every fact that a question could hinge on has a source in the ledger; the last page of 02 and 03 has a SOURCES AND CONFIDENCE box.
-4. No clipped text, overlapping labels, orphaned headings, arrows pointing the wrong way or unreadable small type at A4 reading size.
-5. Answers sit apart from questions (end of domain or separate key).
-6. Practice set: count and domain split match the plan; every item has exactly the right number of keyed answers; the index passes `build_index.py --check`.
+3. **Coverage against courses:** `research/coverage.md` also lists every topic that two or more benchmark sources teach. Each one is either covered in 02 or 03 (name the section) or marked "out of scope" with a one-line reason (for example "retired service, not in the current blueprint"). Topics that only one source teaches need no row.
+4. Every fact that a question could hinge on has a source in the ledger; the last page of 02 and 03 has a SOURCES AND CONFIDENCE box.
+5. No clipped text, overlapping labels, orphaned headings, arrows pointing the wrong way or unreadable small type at A4 reading size.
+6. Answers sit apart from questions (end of domain or separate key).
+7. Practice set: count and domain split match the plan; every item has exactly the right number of keyed answers; the index passes `build_index.py --check`.
+8. **Visual benchmark:** every trait in the visual benchmark list is met, or the delivery note says which is not and why.
+9. **PDF gate:** every document exists as a PDF, each page count sits inside the length in Step 3 (or the delivery note says why not), and you have looked at a preview image of every page, not a sample.
 
-If no PDF engine is available, deliver the HTML files and tell the learner to open them in a browser and Print, Save as PDF, A4, with "Background graphics" on.
+The pack is not finished until the PDF gate passes. If no PDF engine is available, ask the learner once whether you may install one where you work (for example `pip install weasyprint` in the sandbox or project environment), and never install on their own machine without that yes. Only if they decline or the install fails, deliver the HTML files, tell them to open each one in a browser and Print, Save as PDF, A4, with "Background graphics" on, and say plainly that the PDF gate was not met.
+
+Rendering pitfalls seen in practice (WeasyPrint especially):
+- Do not put tables inside CSS columns (`.cols-2`): the columns overlap and the last table column is cut off. For a dense cheatsheet use full-width tables with smaller type instead.
+- Do not wrap content in a class the stylesheet already uses for something else (`.flow` is the flow-diagram row).
+- A 2x2 callout grid moves to the next page as one block and leaves a gap; split it into two `grid-2` rows of two.
+- Keep a heading outside any column box, or it can end up alone at the bottom of a page.
 
 ## Step 6. Deliver
 
-Reply with a short table of the files (name, pages, what it is), the weight status line ("D1 and D2 official, D3 derived"), anything that could not be verified, and the next step: "Say 'quiz me on the practice set' to start, or attach a mock." Keep the research ledger in the workspace for the next run; when the learner asks for an update later, re-check tier 1 first and say what changed.
+Reply with a short table of the files (name, pages, what it is), the weight status line ("D1 and D2 official, D3 derived"), how many courses, videos and experience posts were read against the minimums, any gate that was not met, anything that could not be verified, and the next step: "Say 'quiz me on the practice set' to start, or attach a mock." Keep the research ledger in the workspace for the next run; when the learner asks for an update later, re-check tier 1 first and say what changed.
